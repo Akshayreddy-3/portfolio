@@ -2,7 +2,7 @@
 
 The single design reference for Akshay Mamilla's portfolio site. It merges six style references into one system and records every design decision in the log at the end.
 
-**Status: version 2. The site is built to this file with provisional colours and fonts. Version 1 was rejected as too plain; see D-030. Decisions marked Proposed are still open to change.**
+**Status: version 3. Version 2 is restyled after lumino.io, at Akshay's request (D-043). Section 2A lists what version 3 changes; where it differs from sections 3 to 7, section 2A wins. Colours and fonts are still provisional. Decisions marked Proposed are still open to change.**
 
 ## 1. How this file was put together
 
@@ -27,7 +27,8 @@ The single design reference for Akshay Mamilla's portfolio site. It merges six s
 | `DESIGN (2).md` | Apple (watch page) | Dark | Black stage, very large metric figures in a vivid colour |
 | `DESIGN (3).md` | Resend | Dark | Hairline-bordered cards, restrained entrance motion |
 | `DESIGN (4).md` | Air | Dark | Poster-scale type, light cards on a dark canvas |
-| `DESIGN (5).md` | Index | Dark | Light wash at the top of the page, dashed eyebrow chips, blueprint line-art illustrations |
+| `DESIGN (5).md` | Index | Dark | Light wash at the top of the page, blueprint line-art illustrations |
+| lumino.io (live site, no file) | Lumino | Dark with light bands | Light-weight headings, words that light up on scroll, light ribbons in the hero, stacking cards, alternating light bands, small 8px buttons, framed link bar |
 
 **Brand kit: NOT FOUND.** All six files are references from other sites. None contains Akshay's own colours or fonts. Until the kit is supplied, every colour and font below is **PROVISIONAL**. Tokens are named by role, so the brand kit's values can replace them without touching any component.
 
@@ -39,6 +40,23 @@ The single design reference for Akshay Mamilla's portfolio site. It merges six s
 4. **Original imagery.** The hero field and the line-art illustrations are drawn in code for this site. They are abstract: no text, numbers or logos, and nothing copied from a reference.
 5. **Proof stays real.** Figures, screenshots and facts are only ever the real ones from COPY.md.
 6. **Calm motion.** Things rise into place and lines draw themselves once. Nothing bounces, and all motion stops for visitors who ask for reduced motion.
+
+## 2A. Version 3 changes (after lumino.io)
+
+| Area | Version 3 |
+|---|---|
+| Font | Instrument Sans (variable, self-hosted) for everything; JetBrains Mono kept for tech chips and dates only |
+| Headings | Weight 400, tracking -0.035em to -0.05em, near-white (`rgba(255,255,255,0.9)`); body text at 64% white; the name on Home is up to 136px |
+| Canvas | `#080808`, with light bands `#f4f4f2` (dark text) for Skills and About me on Home |
+| Colour | Blue and peach (D-053). The opening screen, the light at the top middle of every page, and links are blue (`#0071e3`, `#3b9eff`, sky `#7cc0ff`; links `#0058c7` on light bands). Below the opening screen, illustrations, the turning button edge, the figures, the timeline and the glows pair that blue with peach `#ff9a6b` |
+| Buttons | 8px corners, 14px weight 600. Header: white button. Primary in the page: dark, with a slowly turning violet-to-peach edge. Secondary: dark, translucent |
+| Header | Name on the left; links inside a thin framed bar; white Download resume button; turns to glass once you scroll |
+| Hero | Centred, over the animated field of points from version 2, in blue. When the pointer moves over it, a soft blue light follows the pointer, the dots lift under it, and the dots and text shift slightly in opposite directions for depth (D-049, D-052) |
+| Headings on scroll | Section headings and the About statement light up word by word as they scroll into view |
+| Four areas | Stacking cards: each sticks below the header and the next slides over it, while the one beneath shrinks and dims |
+| Cards | 20px corners, faint grain texture, warm light under illustrations |
+| Call to action | Dark card with violet, pink and peach light rising from below |
+| Footer | Large faded name over a violet glow |
 
 ## 3. Colours (PROVISIONAL)
 
@@ -202,7 +220,7 @@ Every design choice is recorded here. New decisions are added at the bottom with
 | D-004 | 2026-11-16 | Fonts are provisionally Inter and JetBrains Mono. The site is built with them. | No brand kit; these are the references' own named substitutes. Akshay said to use the provisional values. | Confirmed |
 | D-005 | 2026-11-16 | Dark theme: black canvas with a `#111111` alternate band. | Five of six references are dark. Depends on the brand kit's colours. | Proposed |
 | D-006 | 2026-11-16 | No shadows, gradients or glows anywhere. | All six references agree. | Superseded by D-030 |
-| D-007 | 2026-11-16 | One accent colour, used for the primary button and links only. | All six references ration their accent. | Proposed |
+| D-007 | 2026-11-16 | One accent colour, used for the primary button and links only. | All six references ration their accent. | Superseded by D-045 |
 | D-008 | 2026-11-16 | Pill buttons: one filled primary per view, the rest outlined. | Pills in three references. Filled (Apple, Dala) and outlined (Index, Air, Resend) are combined so "Download resume" stands out. | Proposed |
 | D-009 | 2026-11-16 | Cards have a 1px hairline border and 16px radius. | Resend's card. Apple's 28px radius suits product photography, not text cards. | Superseded by D-033 |
 | D-010 | 2026-11-16 | Three radius values only: pill, 16px, 24px. | The references use between two and eight; a short scale keeps the site consistent. | Superseded by D-033 |
@@ -227,15 +245,25 @@ Every design choice is recorded here. New decisions are added at the bottom with
 | D-029 | 2026-11-16 | Only text from COPY.md appears on the site. Eyebrows reuse COPY.md's own section names. No decorative numbering, no monogram or logo; the browser-tab icon is a plain ring. The only extra words are the functional labels "Menu" and "Skip to content" and the "to be supplied" markers. | Akshay's hard rules: only his copy; never invent logos, press mentions, testimonials or stats. | Confirmed |
 | D-030 | 2026-11-16 | Version 2 of the design. The strict "flat" rule is dropped: soft radial light, subtle surface gradients and a glass header are allowed. Still no drop shadows. | Akshay reviewed version 1 and said it did not look good next to the references. Index, Resend and Apple all use light washes and layered surfaces. | Proposed |
 | D-031 | 2026-11-16 | Type is much larger and tighter: the name is up to 148px, page titles up to 96px, section headings up to 64px, with tracking from -0.04em to -0.055em. Sizes are fluid. Max width is 1240px and section gaps are up to 176px. | The references set display type at 64 to 113px with tight tracking; version 1 stopped at 64px and read as timid. | Proposed |
-| D-032 | 2026-11-16 | The site has its own imagery: an animated field of points in the Home hero, and line-art illustrations for the four areas and each project. All are abstract, drawn in code, with no text, numbers or logos. | Every reference has a signature visual. These are original to this site (a surface plot and blueprint-style diagrams fit a data and software portfolio) and are not copies of the references' visuals. | Proposed |
-| D-033 | 2026-11-16 | One card surface, the tile: 28px radius, 1px translucent border, a faint top highlight. All sections sit on the black canvas; alternating bands are removed. Radius values are now pill, 28px and 14px. | Apple's 28px tiles and Resend's hairline cards on a single black canvas, as in five of the six references. | Proposed |
+| D-032 | 2026-11-16 | The site has its own imagery: an animated field of points in the Home hero, and line-art illustrations for the four areas and each project. All are abstract, drawn in code, with no text, numbers or logos. | Every reference has a signature visual. These are original to this site (a surface plot and blueprint-style diagrams fit a data and software portfolio) and are not copies of the references' visuals. | Superseded by D-047 |
+| D-033 | 2026-11-16 | One card surface, the tile: 28px radius, 1px translucent border, a faint top highlight. All sections sit on the black canvas; alternating bands are removed. Radius values are now pill, 28px and 14px. | Apple's 28px tiles and Resend's hairline cards on a single black canvas, as in five of the six references. | Superseded by D-046 |
 | D-034 | 2026-11-16 | Eyebrows are dashed chips with a small accent dot. | Index's eyebrow chip. Dashed lines are no longer reserved for placeholders. | Proposed |
 | D-035 | 2026-11-16 | Motion: sections fade up as they scroll into view, hero content rises in on load, illustration lines draw themselves, the hero field and skills line move continuously. All of it is off when the visitor's system asks for reduced motion. | Resend and Dala both use entrance and ambient motion. | Proposed |
 | D-036 | 2026-11-16 | The header is a floating rounded glass bar. Its Download resume button is a quiet translucent pill, so the page keeps one filled blue button per view. | Index's and Dala's rounded navigation; keeps D-008's intent. | Proposed |
 | D-037 | 2026-11-16 | Draft preview replaces dashed placeholder buttons. While `showPlaceholders` is true, unfinished buttons look finished but do nothing, unfinished text shows a small marker, and a "Draft preview" button in the corner outlines everything still missing. Set to false, unfinished items are hidden. | Rows of dashed "to be supplied" buttons made the draft look broken and hid the real design. | Proposed |
-| D-038 | 2026-11-16 | Page layouts: Home areas are a four-tile bento grid; skills are one line of very large moving type; projects are full-width tiles with the illustration on alternating sides; case studies open with very large metric figures beside an at-a-glance tile; experience is a timeline; contact details are large link rows. | Apple's tiles, Dala's alternating two-column rhythm, Air's poster-scale type and Apple's large metric figures. | Proposed |
-| D-039 | 2026-11-16 | The closing call to action is a light card (`#f5f5f7`) on the dark page, with dark text. | Apple's and Air's light surfaces used as a contrast break on a dark page. | Proposed |
+| D-038 | 2026-11-16 | Page layouts: Home areas are a four-tile bento grid; skills are one line of very large moving type; projects are full-width tiles with the illustration on alternating sides; case studies open with very large metric figures beside an at-a-glance tile; experience is a timeline; contact details are large link rows. | Apple's tiles, Dala's alternating two-column rhythm, Air's poster-scale type and Apple's large metric figures. | Superseded by D-047 |
+| D-039 | 2026-11-16 | The closing call to action is a light card (`#f5f5f7`) on the dark page, with dark text. | Apple's and Air's light surfaces used as a contrast break on a dark page. | Superseded by D-048 |
 | D-040 | 2026-11-16 | The footer ends with the name set very large and faded. | Air's poster-scale type. It is his name, so no new copy is added. | Proposed |
 | D-041 | 2026-11-16 | More motion, at Akshay's request. Headings rise in word by word; sections sharpen from a soft blur as they arrive; metric figures count up to their real value; a soft light follows the pointer across tiles; the hero field lifts under the pointer; the skills line speeds up while the page scrolls; illustrations drift slightly against the scroll; the hero eases back as it scrolls away; the header slides away going down and returns going up; pages cross-fade into each other. One easing curve is used throughout. Extends D-035. | Akshay liked version 2 and asked for smoother, richer animation. | Confirmed |
 | D-042 | 2026-11-16 | "Book a call" is removed everywhere: buttons, footer, the Contact row and the booking link in the content file. Closing cards now offer Email me and Connect on LinkedIn. The visitor actions are email, resume and LinkedIn. | Akshay asked for it to be removed. | Confirmed |
-
+| D-043 | 2026-11-17 | Version 3: the site is restyled after lumino.io. Its feel is adopted (type, spacing, colour of light, motion, section rhythm); its logo, wording, images and product visuals are not copied. The hero ribbons are drawn in code for this site. | Akshay asked to try that site's design. | Confirmed |
+| D-044 | 2026-11-17 | Font changes from Inter to Instrument Sans; headings drop to weight 400. Supersedes D-011 and D-031's weights. | Lumino's light, wide type is most of its look. Instrument Sans is free and self-hosted, so D-022 still holds. | Proposed |
+| D-045 | 2026-11-17 | Blue is removed. Colour comes only from three glow tones (violet, pink, peach); buttons are white or dark. Supersedes D-007's single blue accent. | Lumino's palette. Still provisional until a brand kit exists. | Superseded by D-051 |
+| D-046 | 2026-11-17 | Home alternates dark and light bands: Skills and About me sit on `#f4f4f2`. Supersedes D-033's single black canvas. | Lumino's light sections give the long page rhythm. | Proposed |
+| D-047 | 2026-11-17 | Section headings light up word by word with scroll; the four areas become stacking cards; the hero becomes left-aligned over light ribbons. Supersedes D-032's dot field and D-038's bento grid. | Lumino's three signature motions, rebuilt from scratch for this site. | Partly superseded by D-049 |
+| D-048 | 2026-11-17 | The closing call to action returns to a dark card, lit from below. Supersedes D-039. | Lumino's closing section. | Proposed |
+| D-049 | 2026-11-17 | The light ribbons are removed. The Home hero goes back to version 2's centred layout over the field of points, recoloured to the version 3 palette. Supersedes the hero part of D-047. | Akshay found the dense striped ribbons hard on the eyes and preferred version 2's opening screen. | Confirmed |
+| D-050 | 2026-11-17 | Text is brighter: headings 90% white (was 78%), secondary text 64% white (was 54%). | Easier to read for long periods and on poorer screens. | Proposed |
+| D-051 | 2026-11-17 | The blue palette from version 2 returns across the site, with the blue light at the top middle of each page. Violet, pink and peach are removed. Supersedes D-045. | Akshay preferred version 2's colours and its central light. | Partly superseded by D-053 |
+| D-052 | 2026-11-17 | Pointer motion on the opening screen: a soft blue light follows the pointer, the dots lift beneath it, and the dot field and the text shift a few pixels in opposite directions. Off for reduced motion and on touch screens, which have no hovering pointer. | Akshay asked for background motion that follows the mouse. | Confirmed |
+| D-053 | 2026-11-17 | Two colours. The opening screen, the top light and links stay blue. Everything below the opening screen pairs blue with peach `#ff9a6b`: peach line art in the illustrations, blue-and-peach glows, a blue-to-peach gradient on the 95% and 45 figures and the timeline. Supersedes the all-blue part of D-051. | Akshay liked the blue opening screen but found blue alone flat on the rest of the page, and preferred version 3's peach illustrations. | Confirmed |

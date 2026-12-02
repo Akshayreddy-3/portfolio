@@ -16,7 +16,7 @@ const PUBLIC = join(ROOT, 'public');
 // Fonts are copied from npm packages and served from the site itself,
 // so pages make no requests to any third party.
 const FONTS = [
-  ['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
+  ['node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2', 'instrument-sans-latin-wght-normal.woff2'],
   ['node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', 'jetbrains-mono-latin-500-normal.woff2'],
 ];
 
@@ -111,7 +111,7 @@ const ACTIONS = {
   projects: { label: 'View projects', value: () => '/projects/', raw: () => '', url: (v, root) => href(root, v), attrs: '' },
 };
 
-// variant: 'primary' | 'secondary' | 'ghost' | 'link'
+// variant: 'primary' | 'secondary' | 'light' | 'link'
 function action(key, variant, root) {
   const a = ACTIONS[key];
   const v = a.value();
@@ -134,17 +134,17 @@ const section = (inner, cls = '') => (inner && inner.trim() ? `<section class="s
 const sectionHead = (eyebrowText, heading) => `
 <header class="section-head reveal">
   ${tag(eyebrowText)}
-  <h2>${esc(heading)}</h2>
+  <h2 class="lit">${esc(heading)}</h2>
 </header>`;
 
-// Closing call to action: a light card on the dark page.
+// Closing call to action: a dark stage with light rising from below.
 const cta = (block, keys, root, firstVariant = 'primary') => {
   const buttons = actions(keys, root, firstVariant);
   if (!buttons) return ''; // no working buttons: leave it out
   return `
 <section class="cta">
   <div class="cta__card reveal">
-    <h2>${esc(block.heading)}</h2>
+    <h2 class="lit">${esc(block.heading)}</h2>
     ${missing(block.text) ? '' : `<p class="cta__text">${esc(block.text)}</p>`}
     <div class="actions actions--center">${buttons}</div>
   </div>
@@ -175,7 +175,7 @@ const pageHead = (h, root, extra = '') => `
 // Editorial section: heading in the left column, content in the right.
 const split = (heading, body) => `
 <div class="split reveal">
-  <h2>${esc(heading)}</h2>
+  <h2 class="lit">${esc(heading)}</h2>
   <div class="split__body">${body}</div>
 </div>`;
 
@@ -254,7 +254,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
       <ul>
         ${NAV.map((n) => `<li><a href="${href(root, n.path)}"${isCurrent(n.path) ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('\n        ')}
       </ul>
-      ${action('resume', 'ghost', root)}
+      ${action('resume', 'light', root)}
     </nav>
   </div>
 </header>
@@ -330,26 +330,26 @@ page({
     <h1 class="display">${esc(c.home.heading)}</h1>
     <p class="hero__sub">${esc(c.home.subheading)}</p>
     <div class="hero__intro">${paras(c.home.intro, root)}</div>
-    <div class="actions actions--center">${actions(['resume', 'projects'], root)}</div>
+    <div class="actions">${actions(['resume', 'projects'], root)}</div>
     ${textLinks ? `<div class="hero__links">${textLinks}</div>` : ''}
   </div>
 </section>
 ${section(`<div class="wrap">
   ${sectionHead(c.home.areasEyebrow, c.home.areasHeading)}
-  <div class="bento">
-    ${c.home.areas.map((a, i) => `<article class="tile area reveal" style="--d:${i % 2}">
-      <div class="area__art art-panel">${art(a.art)}</div>
+  <div class="stack">
+    ${c.home.areas.map((a, i) => `<article class="tile area stack__card" style="--i:${i}">
       <div class="area__body"><h3>${esc(a.title)}</h3><p>${inline(a.text, root)}</p></div>
+      <div class="area__art art-panel">${art(a.art)}</div>
     </article>`).join('\n    ')}
   </div>
 </div>`)}
 ${section(`<div class="wrap">
-  <header class="section-head reveal"><h2>${esc(c.home.skillsHeading)}</h2></header>
+  <header class="section-head reveal"><h2 class="lit">${esc(c.home.skillsHeading)}</h2></header>
 </div>
 <div class="marquee reveal" aria-hidden="true">
   <div class="marquee__track"><div class="marquee__group">${skills}</div><div class="marquee__group">${skills}</div></div>
 </div>
-<ul class="visually-hidden">${c.home.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`, 'section--skills')}
+<ul class="visually-hidden">${c.home.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`, 'section--skills section--light')}
 ${section(`<div class="wrap">
   ${sectionHead(c.home.featuredEyebrow, c.home.featuredHeading)}
   <div class="features">
@@ -359,7 +359,7 @@ ${section(`<div class="wrap">
 </div>`)}
 ${section(`<div class="wrap">
   ${split(c.home.aboutHeading, `<div class="statement">${paras(c.home.about, root)}</div>`)}
-</div>`)}
+</div>`, 'section--light')}
 ${cta(c.home.cta, ['resume', 'email', 'linkedin'], root)}`;
   },
 });

@@ -30,6 +30,10 @@ npm run dev
 
 After editing `content.yaml`, stop the preview (Ctrl+C) and run it again.
 
+### Every design version
+
+`npm run dev` also builds every saved design version. Open http://localhost:4321/versions/ to switch between them. They all use the same `content.yaml`. The saved designs live in `versions/`; only the current one in the project root is published.
+
 ## Edit content
 
 Open `content.yaml`. Change the text between quotes and save.

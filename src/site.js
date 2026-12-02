@@ -4,6 +4,7 @@
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame;
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
   // ---------------------------------------------------------- header ---
   var header = document.getElementById('site-header');
@@ -14,19 +15,22 @@
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-  // The bar slides away while reading down and returns on the way up.
-  if (header && !reduce) {
+  if (header) {
     var lastY = window.scrollY;
-    window.addEventListener('scroll', function () {
+    var onScroll = function () {
       var y = window.scrollY, d = y - lastY;
-      if (Math.abs(d) < 8) return;
+      header.classList.toggle('is-scrolled', y > 12);
+      if (reduce || Math.abs(d) < 8) return;
+      // The bar slides away while reading down and returns on the way up.
       if (!header.classList.contains('is-open')) header.classList.toggle('is-hidden', d > 0 && y > 520);
       lastY = y;
-    }, { passive: true });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
   }
 
-  // ---------------------------------- headings rise in word by word ---
+  // ------------------------- split headings into words for animation ---
   function splitWords(el) {
     var text = el.textContent.replace(/\s+/g, ' ').trim();
     if (!text || el.children.length) return;
@@ -45,16 +49,24 @@
     });
     el.classList.add('words');
   }
+
+  var lit = [];
   if (!reduce) {
-    var heads = document.querySelectorAll('.hero .display, .page-head h1, .section-head h2, .split > h2, .cta__card h2, .media-block__text h2');
+    var heads = document.querySelectorAll('.hero .display, .page-head h1, .lit, .media-block__text h2, .statement p:first-child');
     [].forEach.call(heads, splitWords);
-    // Headings at the top of the page start straight away. The timer is a
+    // Headings at the top of the page rise in straight away. The timer is a
     // safety net for browsers that pause animation frames in background tabs.
     var go = function () {
       [].forEach.call(document.querySelectorAll('.hero .words, .page-head .words'), function (el) { el.classList.add('go'); });
     };
     raf(function () { raf(go); });
     setTimeout(go, 120);
+
+    // Words light up one after another as the heading scrolls through view.
+    [].forEach.call(document.querySelectorAll('.lit.words, .statement p.words'), function (el) {
+      el.classList.add('is-lit');
+      lit.push({ el: el, words: [].slice.call(el.querySelectorAll('.word')) });
+    });
   }
 
   // ------------------------------------- reveal on scroll into view ---
@@ -68,6 +80,34 @@
       });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  // ------------------ scroll-driven work: lit words and stacking cards ---
+  var cards = [].slice.call(document.querySelectorAll('.stack__card'));
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    lit.forEach(function (h) {
+      var r = h.el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      var p = clamp((vh * 0.9 - r.top) / (vh * 0.55), 0, 1);
+      var n = h.words.length, at = p * (n + 2);
+      h.words.forEach(function (w, i) { w.style.setProperty('--lit', clamp(at - i, 0, 1).toFixed(3)); });
+    });
+    // Each card shrinks back and dims as the next one slides over it.
+    for (var i = 0; i < cards.length - 1; i++) {
+      var me = cards[i].getBoundingClientRect();
+      var next = cards[i + 1].getBoundingClientRect();
+      var q = clamp(1 - (next.top - me.top) / me.height, 0, 1);
+      cards[i].style.setProperty('--q', q.toFixed(3));
+    }
+  }
+  function queue() { if (!ticking) { ticking = true; raf(update); } }
+  if (lit.length || cards.length) {
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
   }
 
   // --------------------------- tiles: a soft light follows the pointer ---
@@ -93,9 +133,8 @@
       function step(now) {
         if (done) return;
         if (!t0) t0 = now + 350;
-        var k = Math.min(1, Math.max(0, (now - t0) / DUR));
-        var eased = 1 - Math.pow(1 - k, 4);
-        el.textContent = m[1] + Math.round(end * eased) + m[3];
+        var k = clamp((now - t0) / DUR, 0, 1);
+        el.textContent = m[1] + Math.round(end * (1 - Math.pow(1 - k, 4))) + m[3];
         if (k < 1) raf(step); else done = true;
       }
       raf(step);
@@ -129,12 +168,12 @@
     });
   }
 
-  // ------- Home hero: a field of points, like a surface plot of data ---
+  // ------- Home hero: a calm field of points, like a surface plot of data ---
   var canvas = document.getElementById('field');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
   var w = 0, h = 0, t = 2, loop = 0, visible = true;
-  var COLS = 84, ROWS = 38, R = 190;
+  var COLS = 84, ROWS = 38, R = 210;
   // Pointer position, eased so the surface follows smoothly.
   var px = 0, py = 0, tx = 0, ty = 0, near = 0, nearTarget = 0, seen = false;
 
@@ -144,8 +183,9 @@
     if (!/^[0-9a-f]{6}$/i.test(v)) return fallback;
     return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)].join(',');
   }
-  var ACCENT = rgb('--color-accent-text', '59,158,255');
-  var TEXT = rgb('--color-text', '245,245,247');
+  var LIT = rgb('--glow-hot', '59,158,255');
+  var COOL = '124,192,255'; // light sky blue: the opening screen stays all blue
+  var TEXT = '247,247,247';
 
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -173,17 +213,18 @@
                    Math.sin(r * 0.42 + t * 0.6) * 0.4;
         var sy = baseY - wave * amp;
         var a = (0.1 + p * 0.8) * (0.4 + 0.6 * ((wave + 1.4) / 2.8));
-        var lit = wave > 0.72;
+        var col = TEXT, k = 0.62;
+        if (wave > 0.72) { col = (i + r) % 4 ? LIT : COOL; k = 1.15; }
         if (near > 0.01) {
           var dx = sx - px, dy = sy - py;
           if (dx > -3 * R && dx < 3 * R && dy > -3 * R && dy < 3 * R) {
             var pull = Math.exp(-(dx * dx + dy * dy) / (R * R)) * near;
-            sy -= pull * 30 * (0.35 + p);
+            sy -= pull * 42 * (0.35 + p);
             a = Math.min(1, a + pull * 0.7);
-            if (pull > 0.22) lit = true;
+            if (pull > 0.22) { col = LIT; k = 1.15; }
           }
         }
-        ctx.fillStyle = lit ? 'rgba(' + ACCENT + ',' + Math.min(1, a * 1.25) + ')' : 'rgba(' + TEXT + ',' + a * 0.7 + ')';
+        ctx.fillStyle = 'rgba(' + col + ',' + Math.min(1, a * k) + ')';
         ctx.beginPath();
         ctx.arc(sx, sy, dot, 0, 6.2832);
         ctx.fill();
@@ -191,22 +232,41 @@
     }
   }
 
+  var hero = canvas.parentNode;
+  // Eased pointer position across the whole opening screen, -1 to 1.
+  var mx = 0, my = 0, gx = 0, gy = 0, hx = 0, hy = 0;
+  function depth() {
+    mx += (gx - mx) * 0.06; my += (gy - my) * 0.06;
+    hero.style.setProperty('--px', ((mx + 1) / 2 * 100).toFixed(2) + '%');
+    hero.style.setProperty('--py', ((my + 1) / 2 * 100).toFixed(2) + '%');
+    hero.style.setProperty('--glow', near.toFixed(3));
+    // The dots move against the pointer and the text with it, so the screen
+    // gains a little depth.
+    hero.style.setProperty('--fx', (-mx * 18).toFixed(2) + 'px');
+    hero.style.setProperty('--fy', (-my * 10).toFixed(2) + 'px');
+    hero.style.setProperty('--tx', (mx * 6).toFixed(2) + 'px');
+    hero.style.setProperty('--ty', (my * 4).toFixed(2) + 'px');
+  }
+
   function frame() {
     t += 0.016;
     px += (tx - px) * 0.07; py += (ty - py) * 0.07;
     near += (nearTarget - near) * 0.05;
+    depth();
     draw();
     loop = visible && !document.hidden ? raf(frame) : 0;
   }
   function start() { if (!loop && !reduce) loop = raf(frame); }
 
-  var hero = canvas.parentNode;
   hero.addEventListener('pointermove', function (e) {
     var b = canvas.getBoundingClientRect();
     tx = e.clientX - b.left; ty = e.clientY - b.top; nearTarget = 1;
     if (!seen) { px = tx; py = ty; seen = true; }
+    var hb = hero.getBoundingClientRect();
+    gx = clamp((e.clientX - hb.left) / hb.width * 2 - 1, -1, 1);
+    gy = clamp((e.clientY - hb.top) / hb.height * 2 - 1, -1, 1);
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { nearTarget = 0; });
+  hero.addEventListener('pointerleave', function () { nearTarget = 0; gx = 0; gy = 0; });
 
   size(); draw();
   window.addEventListener('resize', function () { size(); draw(); });

@@ -4,3 +4,6 @@ dist/
 # Reference notes from other sites and local tool settings: not for the public repository
 Design/
 .claude/
+# Personal documents: never published
+*.docx
+*.doc
