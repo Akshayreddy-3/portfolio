@@ -70,7 +70,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 /* Soft coloured light at the top of every inner page. */
 body::before {
@@ -469,6 +469,11 @@ a.c-row:hover .arrow { background: #f7f7f7; border-color: #f7f7f7; color: #08080
   .t-entry { grid-template-columns: minmax(0, 1fr); }
   .t-entry__node { display: none; }
   .t-entry__dates { text-align: left; padding: 8px 4px 10px; }
+  .stack__card { top: calc(72px + var(--i) * 12px); }
+}
+
+/* Leave enough room to read each card on short screens. */
+@media (max-height: 540px) {
   .stack__card { position: relative; top: auto; transform: none; filter: none; }
 }
 
